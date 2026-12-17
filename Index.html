@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sana Bir Sorum Var ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 25px;
+  width: 85%;
+  max-width: 350px;
+  box-shadow: 0 10px 30px #0003;
+}
+
+h1 {
+  color: #ff4081;
+  font-size: 27px;
+}
+
+p {
+  color: #555;
+  font-size: 19px;
+}
+
+button {
+  border: none;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#evet {
+  background: #ff4081;
+  color: white;
+}
+
+#hayir {
+  background: #777;
+  color: white;
+  position: fixed;
+  left: 55%;
+  top: 65%;
+  z-index: 10;
+}
+
+#sonuc {
+  color: #ff4081;
+  font-size: 23px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>❤️ Seni Çok Seviyorum ❤️</h1>
+  <p>Sen de beni seviyor musun? 🥺</p>
+
+  <button id="evet" onclick="kabul()">EVET ❤️</button>
+  <button id="hayir">HAYIR 💔</button>
+
+  <p id="sonuc"></p>
+</div>
+
+<script>
+const hayir = document.getElementById("hayir");
+
+function kac() {
+  const maxX = window.innerWidth - hayir.offsetWidth;
+  const maxY = window.innerHeight - hayir.offsetHeight;
+
+  hayir.style.left = Math.random() * maxX + "px";
+  hayir.style.top = Math.random() * maxY + "px";
+}
+
+hayir.addEventListener("mouseover", kac);
+hayir.addEventListener("touchstart", function(e) {
+  e.preventDefault();
+  kac();
+});
+
+function kabul() {
+  document.querySelector(".card").innerHTML =
+  "<h1>BEN DE SENİ ÇOK SEVİYORUM! ❤️🥹</h1>" +
+  "<p>İyi ki varsın sevgilim. Sonsuza kadar birlikte olalım! 💍💕</p>" +
+  "<div style='font-size:40px'>❤️💖💗💘💕</div>";
+}
+</script>
+
+</body>
+</html>
